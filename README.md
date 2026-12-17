@@ -14,6 +14,19 @@ Building a baseline PyTorch MLP, diagnosing overfitting, applying regularization
 * **Reproducibility:** Fixed random seed (`SEED = 42`), `StandardScaler` fit strictly inside each training fold to prevent data leakage
 * **Interactive Notebook:** [Open Google Collab](https://colab.research.google.com/drive/1gaHxQI79BfRM_JrXLI-lD2lOl9-WCLSF?usp=sharing)
 
+--- 
+
+### Model Architecture (`Input → 64 → 32 → 1`)
+
+The PyTorch MLP uses a compact funnel architecture sized specifically for a small tabular dataset (~920 patient records) to avoid unnecessary memorization:
+
+* **Input Layer:** Processed patient features (scaled numeric values + one-hot encoded categorical features).
+* **Hidden Layer 1 (`64` neurons + ReLU):** Learns 64 broad combinations of patient measurements (e.g., age, blood pressure, chest pain type).
+* **Hidden Layer 2 (`32` neurons + ReLU):** Compresses those patterns into 32 refined signals while dropping noise.
+* **Output Layer (`1` neuron):** Produces a single raw score (logit) representing heart disease likelihood; applying a sigmoid converts it into a probability (`0%`–`100%`).
+
+In the **Regularized MLP**, **Dropout (`0.3`)** is applied after both hidden layers, and training uses **AdamW (`weight_decay=1e-2`)** to reduce overfitting.
+
 ---
 
 ## Key Results (Stratified 5-Fold Cross-Validation)
