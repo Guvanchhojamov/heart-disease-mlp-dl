@@ -1,16 +1,18 @@
 # Heart Disease Prediction Using a Regularized Multi-Layer Perceptron (MLP)
 
-A reproducible Deep Learning project predicting the presence of heart disease from clinical tabular data (**UCI Heart Disease dataset**). The project follows an iterative engineering workflow: building a baseline PyTorch MLP, diagnosing overfitting, applying regularization (**Dropout + Weight Decay**), evaluating fairly against classical ML baselines via **Stratified 5-Fold Cross-Validation**, and exporting the final model to **ONNX** for cross-platform deployment.
+A Deep Learning project predicting the presence of heart disease from clinical tabular data (**UCI Heart Disease dataset**). 
+The project follows an iterative engineering workflow: 
+Building a baseline PyTorch MLP, diagnosing overfitting, applying regularization (**Dropout + Weight Decay**), evaluating fairly against classical ML baselines via **Stratified 5-Fold Cross-Validation**, and exporting the final model to **ONNX** for cross-platform deployment.
 
 ---
 
 ## Project Overview
 
 * **Task:** Binary classification (`0` = no heart disease, `1` = heart disease present)
-* **Dataset:** UCI Heart Disease dataset loaded directly from this repository (`data/heart_disease_uci.csv`)
+* **Dataset:** UCI Heart Disease dataset loaded directly from this repository (`data/heart_disease_uci.csv`) [https://www.kaggle.com/datasets/redwankarimsony/heart-disease-data]
 * **Framework:** PyTorch (Deep Learning), scikit-learn (Preprocessing & Classical Baselines), ONNX / ONNX Runtime (Deployment Verification)
 * **Reproducibility:** Fixed random seed (`SEED = 42`), `StandardScaler` fit strictly inside each training fold to prevent data leakage
-* **Interactive Notebook:** `[Open in Google Colab](PASTE_YOUR_PUBLIC_COLAB_LINK_HERE)`
+* **Interactive Notebook:** [Open Google Collab](https://colab.research.google.com/drive/1gaHxQI79BfRM_JrXLI-lD2lOl9-WCLSF?usp=sharing)
 
 ---
 
@@ -75,7 +77,7 @@ heart-disease-mlp-dl/
 
 ## How to Run
 
-### Option 1: Google Colab (Recommended)
+### Option 1: Google Colab
 1. Open the notebook link above in Google Colab.
 2. Click **Runtime → Run all**.
 3. The notebook automatically loads the CSV directly from GitHub:
@@ -100,5 +102,3 @@ You can visualize the exported `heart_disease_mlp.onnx` architecture directly in
 ---
 
 ## License & Attribution
-* Dataset: UCI Heart Disease dataset (for educational and research use).
-* Code developed as part of a Deep Learning course project.
