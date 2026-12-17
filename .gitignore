@@ -1,0 +1,5 @@
+.DS_Store
+.idea
+.docker
+/bin
+.exe
